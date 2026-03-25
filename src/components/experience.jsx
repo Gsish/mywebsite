@@ -52,7 +52,7 @@ export default function Experience() {
     () => [
       {
         role: "Full Stack Engineer",
-        company: "Printfeat",
+        company: "Printeast",
         employment: "Full-time",
         dates: "Feb 2026 - Present",
         duration: "2 mos",
@@ -75,7 +75,7 @@ export default function Experience() {
       },
       {
         role: "Django Developer",
-        company: "Phlaro",
+        company: "Phalmora",
         employment: "Part-time",
         dates: "Jan 2020 - Feb 2026",
         duration: "2 mos",
@@ -90,7 +90,7 @@ export default function Experience() {
       },
       {
         role: "Software Engineer Internship",
-        company: "Leadgoutor",
+        company: "Leadequator",
         employment: "Full-time",
         dates: "Nov 2025 - Dec 2025",
         duration: "2 mos",
