@@ -1,5 +1,6 @@
 import React from "react";
 
+
 // ✅ IMPORT YOUR REAL ICONS (exact names)
 // SVGs
 import go from "../assets/go.svg";
@@ -16,8 +17,9 @@ import projectImg from "../assets/image.png";
 import langchain from "../assets/langchain.svg";
 
 // optional (use whatever format they actually are)
+
 const postgres = null;
-import python from "../assets/python-svgrepo-com.svg"; // or .png
+import python from "../assets/python-svgrepo-com.svg";   // or .png
 import cpp from "../assets/cpp-svgrepo-com.svg";
 import mongodb from "../assets/mongodb-svgrepo-com.svg";
 import javascript from "../assets/javascript-svgrepo-com.svg";
@@ -27,23 +29,27 @@ import javascript from "../assets/javascript-svgrepo-com.svg";
 function TechBadge({ icon, name }) {
   return (
     <div className="flex items-center gap-3 px-4 py-2 bg-white/80 backdrop-blur border rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 hover:scale-105 transition-all duration-300">
+
       <div className="w-6 h-6 flex items-center justify-center">
-        <img src={icon} alt={name} className="max-w-full max-h-full object-contain" />
+        <img
+          src={icon}
+          alt={name}
+          className="max-w-full max-h-full object-contain"
+        />
       </div>
+
       <span className="text-sm font-medium">{name}</span>
     </div>
   );
 }
 
 function ProjectCard() {
-  const scrollToExperience = () => {
-    const el = document.getElementById("experience");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
+  
   return (
-    <div className="max-w-[50] min-h-screen py-20 px-6 md:px-16 bg-gradient-to-l from-[oklch(90.1%_0.076_70.697)] via-orange-50 to-white">
+    <div id="ok" className="max-w-[50] min-h-screen py-20 px-6 md:px-16 bg-gradient-to-l from-[oklch(90.1%_0.076_70.697)] via-orange-50 to-white">
+
       <div className="grid md:grid-cols-2 gap-12 items-center">
+
         {/* LEFT */}
         <div>
           <p className="text-sm text-green-600 mb-3">● TECH STACK</p>
@@ -54,11 +60,13 @@ function ProjectCard() {
 
           <p className="mt-5 text-gray-600 max-w-lg">
             From Golang microservices to LLM-powered pipelines, I build fast,
-            scalable, and intelligent systems that handle real-world traffic and real-time data.
+            scalable, and intelligent systems that handle real-world traffic
+            and real-time data.
           </p>
 
           {/* TECH STACK */}
           <div className="mt-8 space-y-6">
+
             {/* Languages */}
             <div>
               <p className="text-sm text-gray-500 mb-2">Languages</p>
@@ -100,23 +108,27 @@ function ProjectCard() {
                 {postgres && <TechBadge icon={postgres} name="PostgreSQL" />}
               </div>
             </div>
+
           </div>
 
-          <button
-            type="button"
-            onClick={scrollToExperience}
-            className="mt-6 text-sm cursor-pointer hover:underline text-left"
-          >
+          <p className="mt-6 text-sm cursor-pointer hover:underline">
             View full resume →
-          </button>
+          </p>
         </div>
 
-        {/* RIGHT */}
-        <div className="flex justify-center">
-          <img src={projectImg} alt="project" className="rounded-xl  w-full max-w-xl" />
-        </div>
+       {/* RIGHT */}
+    <div className="flex justify-center w-full">
+    <img
+      src={projectImg}
+      alt="project"
+      className="rounded-xl w-full max-w-xl object-contain"
+      style={{ aspectRatio: "16/9", minHeight: "200px" }}
+    />
+    </div>
+
       </div>
     </div>
+
   );
 }
 
