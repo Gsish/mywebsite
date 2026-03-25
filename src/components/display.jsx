@@ -44,41 +44,39 @@ function TechBadge({ icon, name }) {
 }
 
 function ProjectCard() {
-  
+  const scrollToExperience = () => {
+    const el = document.getElementById("experience");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div id="ok" className="max-w-[50] min-h-screen py-20 px-6 md:px-16 bg-gradient-to-l from-[oklch(90.1%_0.076_70.697)] via-orange-50 to-white">
-
+    <div className="w-full min-h-screen py-20 px-6 md:px-16 bg-gradient-to-l from-[oklch(90.1%_0.076_70.697)] via-orange-50 to-white">
       <div className="grid md:grid-cols-2 gap-12 items-center">
-
         {/* LEFT */}
         <div>
           <p className="text-sm text-green-600 mb-3">● TECH STACK</p>
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl leading-tight ">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl leading-tight">
             Engineering scalable systems with AI at the core
           </h1>
 
           <p className="mt-5 text-gray-600 max-w-lg">
             From Golang microservices to LLM-powered pipelines, I build fast,
-            scalable, and intelligent systems that handle real-world traffic
-            and real-time data.
+            scalable, and intelligent systems that handle real-world traffic and real-time data.
           </p>
 
           {/* TECH STACK */}
           <div className="mt-8 space-y-6">
-
-            {/* Languages */}
             <div>
               <p className="text-sm text-gray-500 mb-2">Languages</p>
               <div className="flex flex-wrap gap-3">
                 <TechBadge icon={go} name="Golang" />
                 {python && <TechBadge icon={python} name="Python" />}
                 {cpp && <TechBadge icon={cpp} name="C++" />}
-                {javascript && <TechBadge icon={javascript} name="javascript" />}
+                {javascript && <TechBadge icon={javascript} name="JavaScript" />}
               </div>
             </div>
 
-            {/* Backend + AI */}
             <div>
               <p className="text-sm text-gray-500 mb-2">Backend & AI</p>
               <div className="flex flex-wrap gap-3">
@@ -88,7 +86,6 @@ function ProjectCard() {
               </div>
             </div>
 
-            {/* DevOps */}
             <div>
               <p className="text-sm text-gray-500 mb-2">DevOps & Cloud</p>
               <div className="flex flex-wrap gap-3">
@@ -98,7 +95,6 @@ function ProjectCard() {
               </div>
             </div>
 
-            {/* Databases */}
             <div>
               <p className="text-sm text-gray-500 mb-2">Databases</p>
               <div className="flex flex-wrap gap-3">
@@ -108,27 +104,27 @@ function ProjectCard() {
                 {postgres && <TechBadge icon={postgres} name="PostgreSQL" />}
               </div>
             </div>
-
           </div>
 
-          <p className="mt-6 text-sm cursor-pointer hover:underline">
+          <button
+            type="button"
+            onClick={scrollToExperience}
+            className="mt-6 text-sm cursor-pointer hover:underline text-left"
+          >
             View full resume →
-          </p>
+          </button>
         </div>
 
-       {/* RIGHT */}
-    <div className="flex justify-center w-full">
-    <img
-      src={projectImg}
-      alt="project"
-      className="rounded-xl w-full max-w-xl object-contain"
-      style={{ aspectRatio: "16/9", minHeight: "200px" }}
-    />
-    </div>
-
+        {/* RIGHT — FIXED */}
+        <div className="flex justify-center items-center w-full mt-8 md:mt-0">
+          <img
+            src={projectImg}
+            alt="project"
+            className="rounded-2xl w-full max-w-sm md:max-w-xl object-cover"
+          />
+        </div>
       </div>
     </div>
-
   );
 }
 
